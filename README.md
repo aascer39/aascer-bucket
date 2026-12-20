@@ -14,13 +14,8 @@ scoop install aascer/trzsz
 
 ## 已收录软件
 
-| 软件 | 说明 |
-| --- | --- |
-| [nu](bucket/nu.json) | 用 Rust 编写的现代 Shell |
-| [nyaterm](bucket/nyaterm.json) | 现代远程终端工作区 |
-| [oh-my-pi](bucket/oh-my-pi.json) | 终端 AI 编程助手（pi 的分支） |
-| [trzsz](bucket/trzsz.json) | 类似 lrzsz（rz/sz）的文件传输工具，兼容 tmux |
-| [uv](bucket/uv.json) | 极快的 Python 包安装器与解析器，用 Rust 编写 |
+<!-- apps:start -->
+<!-- apps:end -->
 
 ## 添加新软件
 
@@ -45,6 +40,14 @@ git commit -m "feat: add <软件名>"
 git push
 ```
 
+也可以使用 [spcli](https://github.com/aascer39/spcli) 一步完成校验、补全版本/哈希、同步上表并推送：
+
+```pwsh
+spcli manifest add .\mytool.json
+spcli manifest add --from-bucket main/uv
+spcli manifest update --all
+```
+
 ## 自动维护
 
 - `.github/workflows/ci.yml`：push / PR 时运行 `bin/test.ps1` 校验清单。
@@ -58,7 +61,7 @@ git push
 .
 ├── bucket/                       # Windows 软件的 Scoop 清单
 │   ├── app-name.json.template    # 新清单模板
-│   └── trzsz.json
+│   └── *.json                    # 软件清单
 ├── bin/                          # 本地校验与更新脚本
 │   ├── auto-pr.ps1
 │   ├── checkhashes.ps1
