@@ -50,7 +50,7 @@ git commit -m "feat: add <软件名>"
 git push
 ```
 
-也可以使用 spcli 一步完成校验、补全版本/哈希、同步上表并推送：
+也可以使用 [spcli](https://github.com/aascer39/spcli) 一步完成校验、补全版本/哈希、同步上表并推送：
 
 ```pwsh
 spcli manifest add .\mytool.json
