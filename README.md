@@ -1,42 +1,76 @@
-# Scoop Bucket Template
+# aascer-bucket
 
-<!-- Uncomment the following line after replacing placeholders -->
-<!-- [![Tests](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml) [![Excavator](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml) -->
+[![Tests](https://github.com/aascer39/aascer-bucket/actions/workflows/ci.yml/badge.svg)](https://github.com/aascer39/aascer-bucket/actions/workflows/ci.yml)
+[![Excavator](https://github.com/aascer39/aascer-bucket/actions/workflows/excavator.yml/badge.svg)](https://github.com/aascer39/aascer-bucket/actions/workflows/excavator.yml)
 
-Template bucket for [Scoop](https://scoop.sh), the Windows command-line installer.
+个人 [Scoop](https://scoop.sh) bucket，用于收录 main / extras 中没有、但个人常用的 Windows 软件。
 
-## How do I use this template?
-
-1. Generate your own copy of this repository with the "Use this template"
-   button.
-2. Allow all GitHub Actions:
-   - Navigate to `Settings` - `Actions` - `General` - `Actions permissions`.
-   - Select `Allow all actions and reusable workflows`.
-   - Then `Save`.
-3. Workflow permissions:
-   - Navigate to `Settings` - `Actions` - `General` - `Workflow permissions`.
-   - Ensure `Read repository contents and packages permissions` is selected.
-   - Then `Save`.
-4. Document the bucket in `README.md`.
-5. Replace the placeholder repository string in `bin/auto-pr.ps1`.
-6. Create new manifests by copying `bucket/app-name.json.template` to
-   `bucket/<app-name>.json`.
-7. Commit and push changes.
-8. If you'd like your bucket to be indexed on `https://scoop.sh`, add the
-   topic `scoop-bucket` to your repository.
-
-## How do I install these manifests?
-
-After manifests have been committed and pushed, run the following:
+## 使用
 
 ```pwsh
-scoop bucket add <bucketname> https://github.com/<username>/<bucketname>
-scoop install <bucketname>/<manifestname>
+scoop bucket add aascer https://github.com/aascer39/aascer-bucket.git
+scoop install aascer/trzsz
 ```
 
-## How do I contribute new manifests?
+## 已收录软件
 
-To make a new manifest contribution, please read the [Contributing
-Guide](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md)
-and [App Manifests](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests)
-wiki page.
+| 软件 | 说明 |
+| --- | --- |
+| [trzsz](bucket/trzsz.json) | 类似 lrzsz（rz/sz）的文件传输工具，兼容 tmux |
+
+## 添加新软件
+
+1. 复制 `bucket/app-name.json.template` 为 `bucket/<软件名>.json`，填写版本、下载地址和哈希。
+2. 在仓库根目录拉取最新版本并自动更新清单：
+
+```pwsh
+.\bin\checkver.ps1 -App <软件名> -Update
+```
+
+3. 本地试装，确认路径与 `bin` 正常：
+
+```pwsh
+scoop install aascer/<软件名>
+```
+
+4. 提交并推送：
+
+```pwsh
+git add .
+git commit -m "feat: add <软件名>"
+git push
+```
+
+## 自动维护
+
+- `.github/workflows/ci.yml`：push / PR 时运行 `bin/test.ps1` 校验清单。
+- `.github/workflows/excavator.yml`：每 4 小时运行一次 [Excavator](https://github.com/ScoopInstaller/GithubActions)，检查所有带 `checkver` 的清单，发现新版本后自动更新版本号、下载地址与哈希并提交。
+- `.github/workflows/pull_request.yml`、`.github/workflows/issues.yml`：PR 与 issue 的自动校验和哈希修复。
+- 仓库需要保持 `Settings → Actions → General → Workflow permissions` 为 `Read and write permissions`，Excavator 才能自动提交。
+
+## 仓库结构
+
+```text
+.
+├── bucket/                       # Windows 软件的 Scoop 清单
+│   ├── app-name.json.template    # 新清单模板
+│   └── trzsz.json
+├── bin/                          # 本地校验与更新脚本
+│   ├── auto-pr.ps1
+│   ├── checkhashes.ps1
+│   ├── checkurls.ps1
+│   ├── checkver.ps1
+│   ├── formatjson.ps1
+│   ├── missing-checkver.ps1
+│   └── test.ps1
+├── deprecated/                   # 已废弃的清单
+├── scripts/                      # 安装辅助脚本、注册表等
+├── .github/workflows/            # CI、Excavator、PR 与 issue 处理
+├── Scoop-Bucket.Tests.ps1
+└── README.md
+```
+
+## 参考资料
+
+- [Contributing Guide](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md)
+- [App Manifests](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests)
