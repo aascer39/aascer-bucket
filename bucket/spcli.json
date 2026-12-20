@@ -1,20 +1,20 @@
 {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Scoop helper CLI for managing a personal bucket",
     "homepage": "https://github.com/aascer39/spcli",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/aascer39/spcli/releases/download/v0.1.0/spcli_0.1.0_windows_amd64.zip",
-            "hash": "7aea29e89f5abb3c70c3ea280a3054b17bb66a267035251d0b2de6a3f8245038"
+            "url": "https://github.com/aascer39/spcli/releases/download/v0.1.1/spcli_0.1.1_windows_amd64.zip",
+            "hash": "38a285ead5e30786a9638326cb3efd3a4852e46fdefac625427c0ce4927390df"
         },
         "32bit": {
-            "url": "https://github.com/aascer39/spcli/releases/download/v0.1.0/spcli_0.1.0_windows_386.zip",
-            "hash": "66ee7ee233bc257eab6fc1fb4ecadf4016a49d3b7e4988a23cc993b5842b7e0d"
+            "url": "https://github.com/aascer39/spcli/releases/download/v0.1.1/spcli_0.1.1_windows_386.zip",
+            "hash": "fc15cba959dca7b4ab4577509053b80070f685f709d1c7bd1b9f72e2d537d335"
         },
         "arm64": {
-            "url": "https://github.com/aascer39/spcli/releases/download/v0.1.0/spcli_0.1.0_windows_arm64.zip",
-            "hash": "f5d577223ee5678f861deaa32fb32499fa745f80eb26fc5d6158ebfd3e3c51af"
+            "url": "https://github.com/aascer39/spcli/releases/download/v0.1.1/spcli_0.1.1_windows_arm64.zip",
+            "hash": "d6afb653da724f6b4150640026c0989faf262a80636e5db1e6188e1e96f29c72"
         }
     },
     "bin": "spcli.exe",
