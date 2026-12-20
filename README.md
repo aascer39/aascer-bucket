@@ -64,6 +64,7 @@ spcli manifest update --all
 
 - `.github/workflows/ci.yml`：push / PR 时运行 `bin/test.ps1` 校验清单。
 - `.github/workflows/excavator.yml`：每 4 小时运行一次 [Excavator](https://github.com/ScoopInstaller/GithubActions)，检查所有带 `checkver` 的清单，发现新版本后自动更新版本号、下载地址与哈希并提交。
+- `.github/workflows/upstream-sync.yml`：每 3 天检查已跟踪上游 bucket 的清单（`.spcli/upstream/`），有修改时同步安装脚本等结构变更并提交；也支持手动触发。
 - `.github/workflows/pull_request.yml`、`.github/workflows/issues.yml`：PR 与 issue 的自动校验和哈希修复。
 - 仓库需要保持 `Settings → Actions → General → Workflow permissions` 为 `Read and write permissions`，Excavator 才能自动提交。
 

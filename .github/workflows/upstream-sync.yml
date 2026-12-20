@@ -1,0 +1,86 @@
+name: Upstream Sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: '要同步的应用（空格分隔，留空表示全部已跟踪应用）'
+        required: false
+        default: ''
+  schedule:
+    # 每 3 天 UTC 03:00（北京时间 11:00）检查上游清单修改
+    - cron: '0 3 */3 * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bucket-maintenance
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync upstream
+    runs-on: windows-latest
+    steps:
+      - name: Checkout bucket
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Checkout spcli
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: aascer39/spcli
+          ref: 75346ee90258670063667a913434178d4b6375ef
+          path: spcli_src
+
+      - name: Checkout Scoop
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ScoopInstaller/Scoop
+          path: scoop_core
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: spcli_src/go.mod
+          cache: false
+
+      - name: Build spcli
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force tools | Out-Null
+          Push-Location spcli_src
+          go build -trimpath -o "$env:GITHUB_WORKSPACE\tools\spcli.exe" ./cmd/spcli
+          Pop-Location
+
+      - name: Configure git
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync upstream manifests
+        shell: pwsh
+        env:
+          SPCLI_BUCKET_DIR: ${{ github.workspace }}
+          SCOOP_HOME: ${{ github.workspace }}\scoop_core
+          SYNC_APPS: ${{ inputs.apps }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $apps = "$env:SYNC_APPS".Trim()
+          if ($apps) {
+            $appArgs = $apps -split '\s+'
+            & "$env:GITHUB_WORKSPACE\tools\spcli.exe" manifest sync @appArgs
+          } else {
+            & "$env:GITHUB_WORKSPACE\tools\spcli.exe" manifest sync --all
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Validate manifests
+        shell: pwsh
+        env:
+          SPCLI_BUCKET_DIR: ${{ github.workspace }}
+          SCOOP_HOME: ${{ github.workspace }}\scoop_core
+        run: |
+          & "$env:GITHUB_WORKSPACE\tools\spcli.exe" manifest validate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
