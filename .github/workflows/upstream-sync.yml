@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: aascer39/spcli
-          ref: 18c30c6837b25984e16bfd92c281f155e6da6cf3
+          ref: 1dc5dc153e809a67c3147e6eb5b0894d21b25152
           path: spcli_src
 
       - name: Checkout Scoop

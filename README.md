@@ -22,7 +22,7 @@ scoop install aascer/trzsz
 | [nu](bucket/nu.json) | 0.118.0 | A modern shell written in Rust |
 | [nyaterm](bucket/nyaterm.json) | 2.1.5 | A modern remote terminal workspace |
 | [oh-my-pi](bucket/oh-my-pi.json) | 19.8.6 | AI Coding agent for the terminal — hash-anchored edits, optimized tool harness, LSP, Python, browser, subagents, and more (fork of pi). |
-| [spcli](bucket/spcli.json) | 0.1.2 | Scoop helper CLI for managing a personal bucket |
+| [scoop-sp](bucket/scoop-sp.json) | 0.1.3 | Scoop helper CLI for managing a personal bucket |
 | [trzsz](bucket/trzsz.json) | 1.2.1 | Simple file transfer tools, similar to lrzsz (rz/sz), and compatible with tmux |
 | [uv](bucket/uv.json) | 0.14.0 | An extremely fast Python package installer and resolver, written in Rust. |
 | [winc](bucket/winc.json) | 0.3.798 | A lighter, faster, more comfortable desktop editor |
@@ -52,12 +52,12 @@ git commit -m "feat: add <软件名>"
 git push
 ```
 
-也可以使用 [spcli](https://github.com/aascer39/spcli) 一步完成校验、补全版本/哈希、同步上表并推送：
+也可以使用 [scoop-sp](https://github.com/aascer39/spcli) 一步完成校验、补全版本/哈希、同步上表并推送：
 
 ```pwsh
-spcli manifest add .\mytool.json
-spcli manifest add --from-bucket main/uv
-spcli manifest update --all
+scoop-sp manifest add .\mytool.json
+scoop-sp manifest add --from-bucket main/uv
+scoop-sp manifest update --all
 ```
 
 ## 自动维护
