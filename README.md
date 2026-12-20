@@ -22,7 +22,7 @@ scoop install aascer/trzsz
 | [nu](bucket/nu.json) | 0.118.0 | A modern shell written in Rust |
 | [nyaterm](bucket/nyaterm.json) | 2.1.5 | A modern remote terminal workspace |
 | [oh-my-pi](bucket/oh-my-pi.json) | 19.8.6 | AI Coding agent for the terminal — hash-anchored edits, optimized tool harness, LSP, Python, browser, subagents, and more (fork of pi). |
-| [spcli](bucket/spcli.json) | 0.1.1 | Scoop helper CLI for managing a personal bucket |
+| [spcli](bucket/spcli.json) | 0.1.2 | Scoop helper CLI for managing a personal bucket |
 | [trzsz](bucket/trzsz.json) | 1.2.1 | Simple file transfer tools, similar to lrzsz (rz/sz), and compatible with tmux |
 | [uv](bucket/uv.json) | 0.14.0 | An extremely fast Python package installer and resolver, written in Rust. |
 | [winc](bucket/winc.json) | 0.3.798 | A lighter, faster, more comfortable desktop editor |
