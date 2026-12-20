@@ -3,7 +3,7 @@
     "description": "Unified model, provider, and gateway manager for AI coding agents.",
     "homepage": "https://usemagpie.ai",
     "license": "MIT",
-    "notes": "This manifest tracks the stable releases of Magpie. For the latest releases, use 'versions/magpie-ai-latest'",
+    "notes": "Installation logic is synced from ScoopInstaller/Extras; version tracks Magpie latest releases.",
     "architecture": {
         "64bit": {
             "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6157/magpie-windows-amd64.exe#/magpie.exe",
@@ -28,7 +28,7 @@
     ],
     "persist": "data",
     "checkver": {
-        "url": "https://usemagpie.ai/api/latest?channel=stable",
+        "url": "https://usemagpie.ai/api/latest?channel=latest",
         "jsonpath": "$.version"
     },
     "autoupdate": {

@@ -5,6 +5,7 @@
     "path": "bucket/magpie-ai.json",
     "upstreamSha256": "441c269c95a2d845a29a648f361b75c5d2e17eb9f27e7a4de2f7e322a6a40ee5",
     "syncedAt": "2026-12-20T06:45:04Z",
+    "syncMode": "script-only",
     "baseline": {
         "version": "0.1.6157",
         "description": "Unified model, provider, and gateway manager for AI coding agents.",
