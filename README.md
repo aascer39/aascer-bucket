@@ -18,7 +18,7 @@ scoop install aascer/trzsz
 
 | 软件 | 版本 | 说明 |
 | --- | --- | --- |
-| [magpie-ai](bucket/magpie-ai.json) | 0.1.6157 | Unified model, provider, and gateway manager for AI coding agents. |
+| [magpie-ai](bucket/magpie-ai.json) | 0.1.6891 | Unified model, provider, and gateway manager for AI coding agents. |
 | [nu](bucket/nu.json) | 0.118.0 | A modern shell written in Rust |
 | [nyaterm](bucket/nyaterm.json) | 2.1.5 | A modern remote terminal workspace |
 | [oh-my-pi](bucket/oh-my-pi.json) | 19.8.6 | AI Coding agent for the terminal — hash-anchored edits, optimized tool harness, LSP, Python, browser, subagents, and more (fork of pi). |
