@@ -1,23 +1,27 @@
 {
-    "version": "0.1.3",
+    "version": "0.1.4",
     "description": "Scoop helper CLI for managing a personal bucket",
     "homepage": "https://github.com/aascer39/spcli",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/aascer39/spcli/releases/download/v0.1.3/scoop-sp_0.1.3_windows_amd64.zip",
-            "hash": "d9facf70bb554b8e4df27e6543e4137191f663a211382a0c1c3b0e98869f640b"
+            "url": "https://github.com/aascer39/spcli/releases/download/v0.1.4/scoop-sp_0.1.4_windows_amd64.zip",
+            "hash": "4e6a1415a15f8b581b2ef7a7c0c84b0e02a52ed102515a2818832d158680c39d"
         },
         "32bit": {
-            "url": "https://github.com/aascer39/spcli/releases/download/v0.1.3/scoop-sp_0.1.3_windows_386.zip",
-            "hash": "a3d533af2b3bf24195513e9f6efa21ef031bf99ccab77186e74d244f61a88077"
+            "url": "https://github.com/aascer39/spcli/releases/download/v0.1.4/scoop-sp_0.1.4_windows_386.zip",
+            "hash": "9cfa466f0604a753a376081cb773b0faa7e354b7912ed70ec86f4c6b0fa07989"
         },
         "arm64": {
-            "url": "https://github.com/aascer39/spcli/releases/download/v0.1.3/scoop-sp_0.1.3_windows_arm64.zip",
-            "hash": "9ba357d0210236789b083aabb0c9fdc436b8a862479b86a11042faf853935969"
+            "url": "https://github.com/aascer39/spcli/releases/download/v0.1.4/scoop-sp_0.1.4_windows_arm64.zip",
+            "hash": "0786044361dc3aa9c15b33d16d893a53a2c9165a493b01561d40ba8ca662a836"
         }
     },
-    "bin": "scoop-sp.exe",
+    "bin": [
+        "scoop-sp.exe",
+        ["scoop-sp.exe", "sp"]
+    ],
+    "post_install": "& \"$dir\\scoop-sp.exe\" alias install",
     "checkver": "github",
     "autoupdate": {
         "architecture": {
