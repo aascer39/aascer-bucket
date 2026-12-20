@@ -16,7 +16,11 @@ scoop install aascer/trzsz
 
 | 软件 | 说明 |
 | --- | --- |
+| [nu](bucket/nu.json) | 用 Rust 编写的现代 Shell |
+| [nyaterm](bucket/nyaterm.json) | 现代远程终端工作区 |
+| [oh-my-pi](bucket/oh-my-pi.json) | 终端 AI 编程助手（pi 的分支） |
 | [trzsz](bucket/trzsz.json) | 类似 lrzsz（rz/sz）的文件传输工具，兼容 tmux |
+| [uv](bucket/uv.json) | 极快的 Python 包安装器与解析器，用 Rust 编写 |
 
 ## 添加新软件
 
