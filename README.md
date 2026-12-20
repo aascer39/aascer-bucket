@@ -25,6 +25,7 @@ scoop install aascer/trzsz
 | [spcli](bucket/spcli.json) | 0.1.1 | Scoop helper CLI for managing a personal bucket |
 | [trzsz](bucket/trzsz.json) | 1.2.1 | Simple file transfer tools, similar to lrzsz (rz/sz), and compatible with tmux |
 | [uv](bucket/uv.json) | 0.14.0 | An extremely fast Python package installer and resolver, written in Rust. |
+| [winc](bucket/winc.json) | 0.3.798 | A lighter, faster, more comfortable desktop editor |
 
 <!-- apps:end -->
 
