@@ -5,6 +5,7 @@
     "path": "bucket/winc.json",
     "upstreamSha256": "e040826f3e3bdc45d53502ebbfa193710e81cc8f5de6957910e090e3046e6512",
     "syncedAt": "2026-12-20T06:45:16Z",
+    "syncMode": "script-only",
     "baseline": {
         "version": "0.3.798",
         "description": "A lighter, faster, more comfortable desktop editor",

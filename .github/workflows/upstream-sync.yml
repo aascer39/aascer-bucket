@@ -30,7 +30,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: aascer39/spcli
-          ref: f654ca7e501fb5140101becddbd60e5df86714be
+          ref: 18c30c6837b25984e16bfd92c281f155e6da6cf3
           path: spcli_src
 
       - name: Checkout Scoop
@@ -51,7 +51,7 @@ jobs:
           $tools = Join-Path $env:RUNNER_TEMP 'tools'
           New-Item -ItemType Directory -Force $tools | Out-Null
           Push-Location spcli_src
-          go build -trimpath -o (Join-Path $tools 'spcli.exe') ./cmd/spcli
+          go build -trimpath -o (Join-Path $tools 'scoop-sp.exe') ./cmd/scoop-sp
           Pop-Location
 
       - name: Configure git
@@ -65,12 +65,12 @@ jobs:
       - name: Sync upstream manifests
         shell: pwsh
         env:
-          SPCLI_BUCKET_DIR: ${{ github.workspace }}
+          SCOOP_SP_BUCKET_DIR: ${{ github.workspace }}
           SCOOP_HOME: ${{ github.workspace }}\scoop_core
           SYNC_APPS: ${{ inputs.apps }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $exe = Join-Path $env:RUNNER_TEMP 'tools\spcli.exe'
+          $exe = Join-Path $env:RUNNER_TEMP 'tools\scoop-sp.exe'
           $apps = "$env:SYNC_APPS".Trim()
           if ($apps) {
             $appArgs = $apps -split '\s+'
@@ -83,9 +83,9 @@ jobs:
       - name: Validate manifests
         shell: pwsh
         env:
-          SPCLI_BUCKET_DIR: ${{ github.workspace }}
+          SCOOP_SP_BUCKET_DIR: ${{ github.workspace }}
           SCOOP_HOME: ${{ github.workspace }}\scoop_core
         run: |
-          $exe = Join-Path $env:RUNNER_TEMP 'tools\spcli.exe'
+          $exe = Join-Path $env:RUNNER_TEMP 'tools\scoop-sp.exe'
           & $exe manifest validate
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
