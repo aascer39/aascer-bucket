@@ -3,7 +3,7 @@
 [![Tests](https://github.com/aascer39/aascer-bucket/actions/workflows/ci.yml/badge.svg)](https://github.com/aascer39/aascer-bucket/actions/workflows/ci.yml)
 [![Excavator](https://github.com/aascer39/aascer-bucket/actions/workflows/excavator.yml/badge.svg)](https://github.com/aascer39/aascer-bucket/actions/workflows/excavator.yml)
 
-个人 [Scoop](https://scoop.sh) bucket，用于收录 main / extras 中没有、但个人常用的 Windows 软件。
+个人 [Scoop](https://scoop.sh) bucket，用于收录 main / extras 中更新不及时、但个人渴望及时更新的 Windows 软件。
 
 ## 使用
 
