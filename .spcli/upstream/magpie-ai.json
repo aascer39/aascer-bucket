@@ -3,23 +3,23 @@
     "repo": "ScoopInstaller/Extras",
     "ref": "HEAD",
     "path": "bucket/magpie-ai.json",
-    "upstreamSha256": "441c269c95a2d845a29a648f361b75c5d2e17eb9f27e7a4de2f7e322a6a40ee5",
-    "syncedAt": "2026-12-20T06:45:04Z",
+    "upstreamSha256": "460679ccf3e9367b5993e203b61acc9526003f9fdad9f43626f31741e36bd9d4",
+    "syncedAt": "2026-12-22T09:41:45Z",
     "syncMode": "script-only",
     "baseline": {
-        "version": "0.1.6157",
+        "version": "0.1.6651",
         "description": "Unified model, provider, and gateway manager for AI coding agents.",
         "homepage": "https://usemagpie.ai",
         "license": "MIT",
         "notes": "This manifest tracks the stable releases of Magpie. For the latest releases, use 'versions/magpie-ai-latest'",
         "architecture": {
             "64bit": {
-                "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6157/magpie-windows-amd64.exe#/magpie.exe",
-                "hash": "05a586e1861a39cbc0c40ae06f19d3b01df4081ada5da0f9cf5f3071dc5a1b21"
+                "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6651/magpie-windows-amd64.exe#/magpie.exe",
+                "hash": "1d2a476f72f6293d5f9eb824469482a1f91def0ac65c00dc20e07799e287b088"
             },
             "arm64": {
-                "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6157/magpie-windows-arm64.exe#/magpie.exe",
-                "hash": "c95574aadc53fe32720a78f6e7c305edb9f9784cd5c97940c25b472b2a891d74"
+                "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.6651/magpie-windows-arm64.exe#/magpie.exe",
+                "hash": "769d4c95e52e4018912e948919076914cea2c305491bfd483926a0398877d7ee"
             }
         },
         "pre_install": [
@@ -28,6 +28,7 @@
             "    @{ noAutoUpdate = $true } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
             "}"
         ],
+        "bin": "magpie.exe",
         "shortcuts": [
             [
                 "magpie.exe",
