@@ -1,0 +1,30 @@
+{
+    "version": "0.4.3044",
+    "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android.",
+    "homepage": "https://alma.now",
+    "license": "MIT",
+    "notes": "Use 'scoop update alma' instead of the built-in updater.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/yetone/alma-releases/releases/download/v0.4.3044/alma-0.4.3044-win-x64.zip",
+            "hash": "176d84e00d5e43d8817d071b7051899e3e464ed13d8758656b7e0112d79af9a2"
+        }
+    },
+    "extract_dir": "Alma",
+    "shortcuts": [
+        [
+            "Alma.exe",
+            "Alma"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/yetone/alma-releases"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/yetone/alma-releases/releases/download/v$version/alma-$version-win-x64.zip"
+            }
+        }
+    }
+}
