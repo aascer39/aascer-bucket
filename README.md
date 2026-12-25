@@ -18,12 +18,13 @@ scoop install aascer/trzsz
 
 | 软件 | 版本 | 说明 |
 | --- | --- | --- |
-| [magpie-ai](bucket/magpie-ai.json) | 0.1.7058 | Unified model, provider, and gateway manager for AI coding agents. |
+| [alma](bucket/alma.json) | 0.4.3044 | AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android. |
+| [magpie-ai](bucket/magpie-ai.json) | 0.1.7547 | Unified model, provider, and gateway manager for AI coding agents. |
 | [nu](bucket/nu.json) | 0.118.0 | A modern shell written in Rust |
-| [nyaterm](bucket/nyaterm.json) | 2.1.7 | A modern remote terminal workspace |
-| [oh-my-pi](bucket/oh-my-pi.json) | 19.8.8 | AI Coding agent for the terminal — hash-anchored edits, optimized tool harness, LSP, Python, browser, subagents, and more (fork of pi). |
+| [nyaterm](bucket/nyaterm.json) | 2.1.8 | A modern remote terminal workspace |
+| [oh-my-pi](bucket/oh-my-pi.json) | 19.8.14 | AI Coding agent for the terminal — hash-anchored edits, optimized tool harness, LSP, Python, browser, subagents, and more (fork of pi). |
 | [scoop-sp](bucket/scoop-sp.json) | 0.1.10 | Scoop helper CLI for managing a personal bucket |
-| [snowshot](bucket/snowshot.json) | 1.9.3 | A screenshot utility for capturing, annotating, pinning, and recognizing screen content. |
+| [snowshot](bucket/snowshot.json) | 1.9.6 | A screenshot utility for capturing, annotating, pinning, and recognizing screen content. |
 | [trzsz](bucket/trzsz.json) | 1.2.1 | Simple file transfer tools, similar to lrzsz (rz/sz), and compatible with tmux |
 | [uv](bucket/uv.json) | 0.14.0 | An extremely fast Python package installer and resolver, written in Rust. |
 | [winc](bucket/winc.json) | 0.3.1030 | A lighter, faster, more comfortable desktop editor |
