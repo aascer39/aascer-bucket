@@ -1,12 +1,12 @@
 {
     "architecture": {
         "64bit": {
-            "hash": "2ae4570e8d514c82c25beb8d689c8420ce7b7783ebfc6f6ebc26929c52d2da5c",
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7547/magpie-windows-amd64.exe#/magpie.exe"
+            "hash": "9495df51cdfa89279f4ee631067d6723d26d0cea2ca55407186dd0f27d82858d",
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7604/magpie-windows-amd64.exe#/magpie.exe"
         },
         "arm64": {
-            "hash": "6abb6b4024ca16f681515e12435036f5f5d7d9ad8a5887f66356bab6eab99627",
-            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7547/magpie-windows-arm64.exe#/magpie.exe"
+            "hash": "7de04611ddf16bfbb7813680c81986116ddca5c5ab0982b8344e98e4be919a9a",
+            "url": "https://github.com/yetone/magpie-releases/releases/download/v0.1.7604/magpie-windows-arm64.exe#/magpie.exe"
         }
     },
     "autoupdate": {
@@ -35,7 +35,7 @@
     "pre_install": [
         "if (-not (Test-Path -LiteralPath \"$persist_dir\\data\\settings.json\" -PathType Leaf)) {",
         "    ensure \"$dir\\data\" | Out-Null",
-        "    @{ noAutoUpdate = $true } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
+        "    @{ noAutoUpdate = $true; noUpdatePill = $true; noAutoDownload = $true; updateChannel = 'stable' } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
         "}"
     ],
     "shortcuts": [
@@ -44,5 +44,5 @@
             "Magpie AI"
         ]
     ],
-    "version": "0.1.7547"
+    "version": "0.1.7604"
 }

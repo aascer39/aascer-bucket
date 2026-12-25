@@ -3,8 +3,8 @@
     "repo": "ScoopInstaller/Extras",
     "ref": "HEAD",
     "path": "bucket/magpie-ai.json",
-    "upstreamSha256": "460679ccf3e9367b5993e203b61acc9526003f9fdad9f43626f31741e36bd9d4",
-    "syncedAt": "2026-12-22T09:41:45Z",
+    "upstreamSha256": "11b948871fa08d5cbf6238edbbbd4710f4b1ea65368677cea4ce81c6d2599e4d",
+    "syncedAt": "2026-12-25T09:41:27Z",
     "syncMode": "script-only",
     "baseline": {
         "version": "0.1.6651",
@@ -25,7 +25,7 @@
         "pre_install": [
             "if (-not (Test-Path -LiteralPath \"$persist_dir\\data\\settings.json\" -PathType Leaf)) {",
             "    ensure \"$dir\\data\" | Out-Null",
-            "    @{ noAutoUpdate = $true } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
+            "    @{ noAutoUpdate = $true; noUpdatePill = $true; noAutoDownload = $true; updateChannel = 'stable' } | ConvertTo-Json | Set-Content -LiteralPath \"$dir\\data\\settings.json\" -Force -Encoding ASCII",
             "}"
         ],
         "bin": "magpie.exe",

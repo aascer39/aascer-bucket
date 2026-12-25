@@ -19,7 +19,7 @@ scoop install aascer/trzsz
 | 软件 | 版本 | 说明 |
 | --- | --- | --- |
 | [alma](bucket/alma.json) | 0.4.3044 | AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android. |
-| [magpie-ai](bucket/magpie-ai.json) | 0.1.7547 | Unified model, provider, and gateway manager for AI coding agents. |
+| [magpie-ai](bucket/magpie-ai.json) | 0.1.7604 | Unified model, provider, and gateway manager for AI coding agents. |
 | [nu](bucket/nu.json) | 0.118.0 | A modern shell written in Rust |
 | [nyaterm](bucket/nyaterm.json) | 2.1.8 | A modern remote terminal workspace |
 | [oh-my-pi](bucket/oh-my-pi.json) | 19.8.14 | AI Coding agent for the terminal — hash-anchored edits, optimized tool harness, LSP, Python, browser, subagents, and more (fork of pi). |
