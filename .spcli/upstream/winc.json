@@ -3,29 +3,28 @@
     "repo": "ScoopInstaller/Extras",
     "ref": "HEAD",
     "path": "bucket/winc.json",
-    "upstreamSha256": "e040826f3e3bdc45d53502ebbfa193710e81cc8f5de6957910e090e3046e6512",
-    "syncedAt": "2026-12-20T06:45:16Z",
+    "upstreamSha256": "0c5340e1fa1674d32388bd8550427a11ea0857d2552e6e29e26a3ce8e45ba860",
+    "syncedAt": "2026-12-28T10:37:05Z",
     "syncMode": "script-only",
     "baseline": {
-        "version": "0.3.798",
+        "version": "0.4.0",
         "description": "A lighter, faster, more comfortable desktop editor",
         "homepage": "https://winc.si",
         "license": "GPL-3.0-or-later",
         "architecture": {
             "64bit": {
-                "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.3.798/Winc-0.3.798-windows-x64-portable.zip",
-                "hash": "1ca4efbbb4508044ae22f017fdebefec851cd6193cc0aab224d3d508ad676e90"
+                "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.4.0/Winc-0.4.0-windows-x64-portable.zip",
+                "hash": "04b994681547079e4b1af0cb527ea6e828e75900c58a777a395e724e471e2ada"
             },
             "arm64": {
-                "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.3.798/Winc-0.3.798-windows-arm64-portable.zip",
-                "hash": "7da269896558974e9cd0875267b1dfe086891d3344b252bec218b172cb3ca398"
+                "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.4.0/Winc-0.4.0-windows-arm64-portable.zip",
+                "hash": "5c623de0228f4b5124c88c9393d2855d6cfe8dac93ab29c7383184696113d484"
             }
         },
         "bin": [
             [
-                "winc.exe",
-                "winc",
-                "--launcher"
+                "bin/winc.cmd",
+                "winc"
             ]
         ],
         "shortcuts": [

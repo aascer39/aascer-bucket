@@ -1,34 +1,13 @@
 {
-    "version": "0.4.0",
-    "description": "A lighter, faster, more comfortable desktop editor",
-    "homepage": "https://winc.si",
-    "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.4.0/Winc-0.4.0-windows-x64-portable.zip",
-            "hash": "04b994681547079e4b1af0cb527ea6e828e75900c58a777a395e724e471e2ada"
+            "hash": "04b994681547079e4b1af0cb527ea6e828e75900c58a777a395e724e471e2ada",
+            "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.4.0/Winc-0.4.0-windows-x64-portable.zip"
         },
         "arm64": {
-            "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.4.0/Winc-0.4.0-windows-arm64-portable.zip",
-            "hash": "5c623de0228f4b5124c88c9393d2855d6cfe8dac93ab29c7383184696113d484"
+            "hash": "5c623de0228f4b5124c88c9393d2855d6cfe8dac93ab29c7383184696113d484",
+            "url": "https://github.com/DEEIX-AI/Winc/releases/download/v0.4.0/Winc-0.4.0-windows-arm64-portable.zip"
         }
-    },
-    "bin": [
-        [
-            "winc.exe",
-            "winc",
-            "--launcher"
-        ]
-    ],
-    "shortcuts": [
-        [
-            "winc.exe",
-            "Winc"
-        ]
-    ],
-    "persist": "data",
-    "checkver": {
-        "github": "https://github.com/DEEIX-AI/Winc"
     },
     "autoupdate": {
         "architecture": {
@@ -42,5 +21,25 @@
         "hash": {
             "url": "$baseurl/SHA256SUMS"
         }
-    }
+    },
+    "bin": [
+        [
+            "bin/winc.cmd",
+            "winc"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/DEEIX-AI/Winc"
+    },
+    "description": "A lighter, faster, more comfortable desktop editor",
+    "homepage": "https://winc.si",
+    "license": "GPL-3.0-or-later",
+    "persist": "data",
+    "shortcuts": [
+        [
+            "winc.exe",
+            "Winc"
+        ]
+    ],
+    "version": "0.4.0"
 }
